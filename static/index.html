@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <script>
+    (function () {
+      try {
+        eval("var _t=function(){let a=1; const b=2; ()=>()=>3; return `${a}${b}`;};");
+        _t();
+        if (!window.CSS || !CSS.supports || !CSS.supports("display", "grid")) throw 1;
+      } catch (e) {
+        window.location.replace("/legacy.html" + window.location.search);
+      }
+    })();
+  </script>
+  <title>Web Stream Deck</title>
+  <meta name="description" content="Eski tablet veya telefonunuzu kablosuz Stream Deck yapın">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0d14">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="stylesheet" href="/css/style.css?v=20261027_03">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="app-container">
+  <!-- Top Navigation Header -->
+  <header class="streamdeck-header">
+    <div class="header-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="3" width="7" height="7" rx="2"/>
+          <rect x="14" y="3" width="7" height="7" rx="2"/>
+          <rect x="14" y="14" width="7" height="7" rx="2"/>
+          <rect x="3" y="14" width="7" height="7" rx="2"/>
+        </svg>
+      </div>
+      <span class="brand-title">StreamDeck</span>
+      <div class="status-pill" id="statusPill" title="Bağlantı Durumu">
+        <span class="status-dot"></span>
+        <span id="statusText">Bağlanıyor...</span>
+      </div>
+    </div>
+
+    <!-- Page Switcher Tabs -->
+    <div class="page-tabs-container" id="pageTabsContainer">
+      <!-- Tabs injected by JS -->
+    </div>
+    <button class="add-page-btn" id="addPageBtn" title="Yeni Sayfa / Profil Ekle">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+
+    <!-- Header Actions & Monitors -->
+    <div class="header-controls">
+      <!-- GPU Temp Metric -->
+      <div class="metric-badge" id="gpuTempBadge" title="Ekran Kartı Sıcaklığı">
+        <span>GPU</span>
+        <span id="gpuTempText" style="color: #fb7185; font-weight: 700;">--°C</span>
+      </div>
+
+      <!-- CPU Temp Metric -->
+      <div class="metric-badge" id="cpuTempBadge" title="İşlemci Sıcaklığı">
+        <span>CPU°</span>
+        <span id="cpuTempText" style="color: #fb923c; font-weight: 700;">--°C</span>
+      </div>
+
+      <!-- CPU Metric -->
+      <div class="metric-badge" id="cpuBadge" title="Bilgisayar CPU Kullanımı">
+        <span>CPU</span>
+        <div class="metric-bar"><div class="metric-bar-fill cpu" id="cpuBarFill"></div></div>
+        <span id="cpuText">0%</span>
+      </div>
+
+      <!-- RAM Metric -->
+      <div class="metric-badge" id="ramBadge" title="Bilgisayar RAM Kullanımı">
+        <span>RAM</span>
+        <div class="metric-bar"><div class="metric-bar-fill ram" id="ramBarFill"></div></div>
+        <span id="ramText">0%</span>
+      </div>
+
+      <!-- Edit Mode Toggle -->
+      <button class="ctrl-btn" id="editModeBtn" title="Butonları Düzenle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span id="editBtnText">Düzenle</span>
+      </button>
+
+      <!-- Add Key Button -->
+      <button class="ctrl-btn" id="addKeyBtn" title="Yeni Buton Ekle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+
+      <!-- WakeLock / Screen Keep Awake -->
+      <button class="ctrl-btn" id="wakeLockBtn" title="Ekranın Kapanmasını Engelle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button class="ctrl-btn" id="fullscreenBtn" title="Tam Ekran Modu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      </button>
+
+      <!-- Phone Connection & QR -->
+      <button class="ctrl-btn qr-connect-btn" id="qrConnectBtn" title="Telefondan Bağlan (QR Kod & Kolay Adres)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+          <line x1="12" y1="18" x2="12.01" y2="18"/>
+        </svg>
+        <span class="qr-btn-label">📱 Telefondan Bağlan</span>
+      </button>
+
+      <!-- Settings & QR -->
+      <button class="ctrl-btn" id="settingsBtn" title="Ayarlar & QR Kod">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Button Grid Viewport -->
+  <main class="deck-viewport">
+    <div class="deck-grid" id="deckGrid">
+      <!-- Buttons injected by JS -->
+    </div>
+  </main>
+</div>
+
+<!-- ==========================================================================
+     Edit Button Modal
+     ========================================================================== -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Butonu Özelleştir
+      </h3>
+      <button class="modal-close-btn" id="closeEditModalBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Interactive Live Preview -->
+      <div class="preview-container">
+        <div class="deck-key preview-deck-key" id="modalPreviewKey">
+          <span class="key-sub-label" id="previewSub">Alt Metin</span>
+          <div class="key-icon-wrapper" id="previewIcon"></div>
+          <span class="key-title" id="previewTitle">Başlık</span>
+        </div>
+      </div>
+
+      <!-- Title & Sub-label -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Buton Başlığı</label>
+          <input type="text" class="form-input" id="editTitleInput" placeholder="Örn: Mikrofon, Spotify">
+        </div>
+        <div class="form-group">
+          <label>Alt Metin (Opsiyonel)</label>
+          <input type="text" class="form-input" id="editSubInput" placeholder="Örn: Mute, F13, Sahne 1">
+        </div>
+      </div>
+
+      <!-- Icon Picker -->
+      <div class="form-group">
+        <label>
+          <span>İkon Seçimi</span>
+          <input type="text" id="editEmojiInput" class="form-input" style="width: 140px; padding: 4px 8px; font-size: 13px;" placeholder="Veya Emoji / Yazı">
+        </label>
+        <div class="icon-picker-box">
+          <div class="icon-category-tabs" id="iconCategoryTabs">
+            <button class="icon-cat-btn active" data-cat="all">Tümü</button>
+            <button class="icon-cat-btn" data-cat="stream">Yayın & Medya</button>
+            <button class="icon-cat-btn" data-cat="apps">Uygulama & Marka</button>
+            <button class="icon-cat-btn" data-cat="system">Sistem</button>
+            <button class="icon-cat-btn" data-cat="tools">Araçlar</button>
+            <button class="icon-cat-btn" data-cat="emojis">Popüler Emojiler</button>
+          </div>
+          <div class="icon-grid" id="iconGridContainer">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Theme & Glow -->
+      <div class="form-group">
+        <label>Renk & Görünüm</label>
+        <div class="color-swatches" id="colorSwatchesContainer">
+          <!-- Swatches injected by JS -->
+          <input type="color" id="customColorPicker" class="form-input" style="width: 36px; height: 36px; padding: 2px; border-radius: 8px; cursor: pointer;" title="Özel Renk Seç">
+        </div>
+      </div>
+
+      <!-- Action Type -->
+      <div class="form-group">
+        <label>Eylem Türü (Action)</label>
+        <select class="form-select" id="editActionTypeSelect">
+          <option value="hotkey">⌨️ Klavye Kısayolu (Hotkey / Tuş Kombinasyonu)</option>
+          <option value="youtube">📺 YouTube Kontrolleri (Oynat, 10sn İleri/Geri, Tam Ekran)</option>
+          <option value="media">🎵 Windows Medya & Ses (Oynat, Ses Aç/Kıs)</option>
+          <option value="audio_switch">🎧 Ses Çıkışını Değiştir (Kulaklık ⇄ Monitör / Tek Tık)</option>
+          <option value="open_app">🚀 Uygulama Başlat (Program / Oyun / .exe)</option>
+          <option value="open_url">🌐 Web Sitesi Aç (YouTube, Google vb.)</option>
+          <option value="write_text">💬 Metin Yaz / Yapıştır (Hazır Mesaj)</option>
+          <option value="system">🔒 Windows Sistem Eylemi (Masaüstü, Kilit, Alıntı)</option>
+          <option value="system_monitor">📊 Canlı Donanım Monitörü (CPU / RAM / Sıcaklık)</option>
+          <option value="goto_page">📂 Sayfaya / Profile Git</option>
+        </select>
+      </div>
+
+      <!-- Dynamic Action Fields -->
+
+      <!-- 1. Hotkey Field -->
+      <div class="form-group action-field" id="field_hotkey">
+        <label>
+          <span>Kısayol Tuşları</span>
+          <span style="font-size: 11px; color: var(--accent-cyan);">Tuşa basarak algıla veya yazın</span>
+        </label>
+        <input type="text" class="form-input" id="editHotkeyInput" placeholder="Örn: ctrl+shift+m veya win+d veya f13">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;">
+          <button type="button" class="btn-secondary quick-key-btn" data-key="win+d" style="padding: 4px 8px; font-size: 11px;">Masaüstü (Win+D)</button>
+          <button type="button" class="btn-secondary quick-key-btn" data-key="win+shift+s" style="padding: 4px 8px; font-size: 11px;">Ekran Alıntısı</button>
+          <button type="button" class="btn-secondary quick-key-btn" data-key="alt+tab" style="padding: 4px 8px; font-size: 11px;">Alt+Tab</button>
+          <button type="button" class="btn-secondary quick-key-btn" data-key="ctrl+c" style="padding: 4px 8px; font-size: 11px;">Kopyala</button>
+          <button type="button" class="btn-secondary quick-key-btn" data-key="ctrl+v" style="padding: 4px 8px; font-size: 11px;">Yapıştır</button>
+          <button type="button" class="btn-secondary quick-key-btn" data-key="f13" style="padding: 4px 8px; font-size: 11px;">F13</button>
+          <button type="button" class="btn-secondary quick-key-btn" data-key="f14" style="padding: 4px 8px; font-size: 11px;">F14</button>
+          <button type="button" class="btn-secondary quick-key-btn" data-key="f15" style="padding: 4px 8px; font-size: 11px;">F15</button>
+        </div>
+      </div>
+
+      <!-- YouTube Action Field -->
+      <div class="form-group action-field" id="field_youtube" style="display: none;">
+        <label>YouTube Kontrol Komutu</label>
+        <select class="form-select" id="editYoutubeSelect">
+          <option value="play_pause">⏯️ Oynat / Durdur (K)</option>
+          <option value="forward">⏩ 10 Saniye İleri Sar (L)</option>
+          <option value="backward">⏪ 10 Saniye Geri Sar (J)</option>
+          <option value="next">⏭️ Sonraki Video (Shift+N)</option>
+          <option value="prev">⏮️ Önceki Video (Shift+P)</option>
+          <option value="fullscreen">🔲 Tam Ekran Yap / Çık (F)</option>
+          <option value="mute">🔇 Sesi Kapat / Aç (M)</option>
+        </select>
+      </div>
+
+      <!-- 2. Media Action Field -->
+      <div class="form-group action-field" id="field_media" style="display: none;">
+        <label>Medya Komutu</label>
+        <select class="form-select" id="editMediaSelect">
+          <option value="play_pause">⏯️ Oynat / Durdur (Play/Pause)</option>
+          <option value="next">⏭️ Sonraki Şarkı (Next Track)</option>
+          <option value="prev">⏮️ Önceki Şarkı (Previous Track)</option>
+          <option value="volume_up">🔊 Sesi Aç (Volume Up)</option>
+          <option value="volume_down">🔉 Sesi Kıs (Volume Down)</option>
+          <option value="volume_mute">🔇 Sesi Kapat / Aç (Volume Mute)</option>
+          <option value="stop">⏹️ Durdur (Stop)</option>
+        </select>
+      </div>
+
+      <!-- 2.5 Audio Switch Field -->
+      <div class="form-group action-field" id="field_audio_switch" style="display: none;">
+        <label>Geçiş Modu</label>
+
+        <!-- Touch-Friendly Segmented Mode Buttons -->
+        <div class="audio-mode-selector" id="audioModePills">
+          <button type="button" class="audio-mode-btn" data-mode="set">
+            🎯 Belirli Bir Aygıta Geç (Monitör veya Kulaklık)
+          </button>
+          <button type="button" class="audio-mode-btn" data-mode="toggle">
+            🔄 İki Aygıt Arasında Geçiş Yap (Kulaklık ⇄ Monitör)
+          </button>
+          <button type="button" class="audio-mode-btn" data-mode="next">
+            ⏭️ Sıradaki Ses Çıkışına Geç (Döngü)
+          </button>
+        </div>
+
+        <select class="form-select" id="editAudioModeSelect" style="display: none;">
+          <option value="set">🎯 Belirli Bir Aygıta Geç</option>
+          <option value="toggle">🔄 İki Aygıt Arasında Geçiş Yap (Kulaklık ⇄ Monitör)</option>
+          <option value="next">⏭️ Sıradaki Ses Çıkışına Geç (Döngü)</option>
+        </select>
+
+        <!-- Mode: Set (Single Target Device) -->
+        <div id="audioSetGroup" style="margin-top: 10px;">
+          <div class="form-group">
+            <label>🎯 Aktif Edilecek Ses Çıkışı (Monitör / Kulaklık)</label>
+            <select class="form-select" id="editAudioTargetSelect"></select>
+            <div id="quickAudioTargetBadges" style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;"></div>
+          </div>
+        </div>
+
+        <!-- Mode: Toggle (2 Devices) -->
+        <div id="audioToggleGroup" style="display: none; margin-top: 10px;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>1. Aygıt (Örn: Kulaklık)</label>
+              <select class="form-select" id="editAudioDev1Select"></select>
+              <div id="quickAudioDev1Badges" style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px;"></div>
+            </div>
+            <div class="form-group">
+              <label>2. Aygıt (Örn: Monitör)</label>
+              <select class="form-select" id="editAudioDev2Select"></select>
+              <div id="quickAudioDev2Badges" style="display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+          <span id="audioDeviceStatusText" style="font-size: 11px; color: var(--text-muted);">
+            💡 Tek tıkla Windows ses çıkışını doğrudan değiştirir.
+          </span>
+          <button type="button" class="btn-secondary" id="refreshAudioDevicesBtn" style="padding: 5px 10px; font-size: 11px; display: flex; align-items: center; gap: 4px;">
+            🔄 Aygıtları Yenile
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Open App Field -->
+      <div class="form-group action-field" id="field_open_app" style="display: none;">
+        <label>Uygulama Adı veya Dosya Yolu</label>
+        <input type="text" class="form-input" id="editAppInput" placeholder="Örn: notepad.exe, calc.exe, explorer.exe veya C:\Program Files\...">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px;">
+          <button type="button" class="btn-secondary quick-app-btn" data-app="notepad.exe" style="padding: 4px 8px; font-size: 11px;">Not Defteri</button>
+          <button type="button" class="btn-secondary quick-app-btn" data-app="calc.exe" style="padding: 4px 8px; font-size: 11px;">Hesap Makinesi</button>
+          <button type="button" class="btn-secondary quick-app-btn" data-app="taskmgr.exe" style="padding: 4px 8px; font-size: 11px;">Görev Yöneticisi</button>
+          <button type="button" class="btn-secondary quick-app-btn" data-app="explorer.exe" style="padding: 4px 8px; font-size: 11px;">Dosya Gezgini</button>
+          <button type="button" class="btn-secondary quick-app-btn" data-app="cmd.exe" style="padding: 4px 8px; font-size: 11px;">Komut Satırı (CMD)</button>
+        </div>
+      </div>
+
+      <!-- 4. Open URL Field -->
+      <div class="form-group action-field" id="field_open_url" style="display: none;">
+        <label>Web Sitesi Adresi (URL)</label>
+        <input type="text" class="form-input" id="editUrlInput" placeholder="Örn: https://google.com veya https://youtube.com">
+      </div>
+
+      <!-- 5. Write Text Field -->
+      <div class="form-group action-field" id="field_write_text" style="display: none;">
+        <label>Yazdırılacak Metin / Makro</label>
+        <textarea class="form-input" id="editTextarea" rows="3" placeholder="Butona basıldığında anında yapıştırılacak hazır mesaj veya kod..."></textarea>
+      </div>
+
+      <!-- 6. Windows System Action Field -->
+      <div class="form-group action-field" id="field_system" style="display: none;">
+        <label>Windows Eylemi</label>
+        <select class="form-select" id="editSystemSelect">
+          <option value="desktop">🖥️ Masaüstünü Göster / Gizle (Win+D)</option>
+          <option value="screenshot">✂️ Ekran Alıntısı Aracı (Win+Shift+S)</option>
+          <option value="lock">🔒 Bilgisayarı Kilitle (Windows Lock)</option>
+          <option value="taskmgr">⚡ Görev Yöneticisi (Ctrl+Shift+Esc)</option>
+          <option value="shutdown">🛑 Bilgisayarı Kapat (Shutdown)</option>
+          <option value="restart">🔄 Yeniden Başlat (Restart)</option>
+          <option value="sleep">🌙 Uyku Modu (Sleep)</option>
+        </select>
+      </div>
+
+      <!-- 7. Hardware Monitor Field -->
+      <div class="form-group action-field" id="field_system_monitor" style="display: none;">
+        <label>Monitör Tipi</label>
+        <select class="form-select" id="editMonitorSelect">
+          <option value="gpu_temp">🌡️ Canlı GPU Sıcaklığı (°C)</option>
+          <option value="cpu_temp">🌡️ Canlı CPU Sıcaklığı (°C)</option>
+          <option value="cpu">⚡ Canlı CPU (İşlemci) Kullanım Göstergesi (%)</option>
+          <option value="ram">🧠 Canlı RAM (Bellek) Kullanım Göstergesi (%)</option>
+        </select>
+      </div>
+
+      <!-- 8. Goto Page Field -->
+      <div class="form-group action-field" id="field_goto_page" style="display: none;">
+        <label>Hedef Sayfa / Profil</label>
+        <select class="form-select" id="editTargetPageSelect">
+          <!-- Injected by JS -->
+        </select>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn-danger" id="deleteKeyBtn">Sil</button>
+        <button type="button" class="btn-secondary" id="duplicateKeyBtn">Çoğalt</button>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn-secondary" id="cancelEditBtn">İptal</button>
+        <button type="button" class="btn-primary" id="saveKeyBtn">Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     Settings & QR Code Modal
+     ========================================================================== -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h3>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Ayarlar & Tablet Bağlantısı
+      </h3>
+      <button class="modal-close-btn" id="closeSettingsModalBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- QR Code & Connection Section -->
+      <div class="qr-modal-content">
+        <div style="font-size: 15px; font-weight: 700; color: #34d399;">📷 1. Telefon Kamerasını Tutun (Anında Bağlanın)</div>
+        <p style="font-size: 12px; color: var(--text-muted); max-width: 440px; margin-top: -6px;">
+          Telefonunuzun normal kamera uygulamasını açıp aşağıdaki QR koda doğrultun. Çıkan sarı bildirime dokunarak APK veya uygulama kurmadan anında bağlanın.
+        </p>
+        <div class="qr-box" id="qrContainer"></div>
+
+        <!-- Connection URLs -->
+        <div class="connection-options" style="width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 8px;">
+          <!-- Easy Hostname (mDNS) -->
+          <div class="url-copy-box" style="border-color: rgba(56, 189, 248, 0.4); background: rgba(14, 165, 233, 0.1);">
+            <div style="display: flex; flex-direction: column; flex: 1; text-align: left;">
+              <span style="font-size: 10px; font-weight: 700; color: #38bdf8; text-transform: uppercase;">⭐ Kolay İsim (IP ezberlemeye son):</span>
+              <code id="localUrlText" style="color: #ffffff; font-size: 14px;">http://streamdeck.local:5000</code>
+            </div>
+            <button class="btn-primary" id="copyLocalUrlBtn" style="padding: 6px 12px; font-size: 11px;">Kopyala</button>
+          </div>
+
+          <!-- Direct IP Address -->
+          <div class="url-copy-box">
+            <div style="display: flex; flex-direction: column; flex: 1; text-align: left;">
+              <span style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">🌐 Wi-Fi IP Adresi:</span>
+              <code id="serverUrlText" style="font-size: 13px;">http://localhost:5000</code>
+            </div>
+            <button class="btn-secondary" id="copyUrlBtn" style="padding: 6px 12px; font-size: 11px;">Kopyala</button>
+          </div>
+        </div>
+
+        <!-- PWA / Add to Home Screen Instructions -->
+        <div class="pwa-help-card" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 12px 14px; text-align: left; width: 100%; max-width: 440px;">
+          <div style="font-size: 13px; font-weight: 700; color: #34d399; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+            <span>📲 Bir Kez Yapın, Bir Daha Asla IP Yazmayın:</span>
+          </div>
+          <p style="font-size: 11.5px; color: #cbd5e1; line-height: 1.5; margin: 0;">
+            Sayfayı telefonunuzda açtıktan sonra:<br>
+            • <b>iPhone (Safari):</b> Alttaki <b>Paylaş</b> butonuna dokunup <b>"Ana Ekrana Ekle"</b> deyin.<br>
+            • <b>Android (Chrome):</b> Sağ üstteki <b>Üç Nokta</b> menüsünden <b>"Ana Ekrana Ekle"</b> deyin.<br>
+            <i>✨ Telefonunuzun masaüstünde gerçek bir Stream Deck uygulama simgesi oluşur ve tek dokunuşla tam ekran açılır!</i>
+          </p>
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border-color); margin: 6px 0;">
+
+      <!-- Grid Column & Layout Selector -->
+      <div class="form-group">
+        <label>Ekran Izgara Boyutu (Sütun x Satır)</label>
+        <select class="form-select" id="settingsGridSelect">
+          <option value="3x2">3 Sütun x 2 Satır (Büyük Tuşlar - Telefon)</option>
+          <option value="4x3" selected>4 Sütun x 3 Satır (Klasik Stream Deck 15 Tuş)</option>
+          <option value="5x3">5 Sütun x 3 Satır (Geniş Tablet)</option>
+          <option value="6x3">6 Sütun x 3 Satır (Geniş Ekran 18 Tuş)</option>
+          <option value="6x4">6 Sütun x 4 Satır (Stream Deck XL 24 Tuş)</option>
+          <option value="8x4">8 Sütun x 4 Satır (Stream Deck XL 32 Tuş)</option>
+        </select>
+      </div>
+
+      <!-- Experience Toggles -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Titreşim Geri Bildirimi</label>
+          <select class="form-select" id="settingsHapticSelect">
+            <option value="true">Açık (Dokunulduğunda Titre)</option>
+            <option value="false">Kapalı</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ses Efekti (Tıklama Sesi)</label>
+          <select class="form-select" id="settingsSoundSelect">
+            <option value="true">Açık (Mekanik Tık Sesi)</option>
+            <option value="false">Kapalı</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Backup / Export / Import -->
+      <div class="form-group">
+        <label>Yedekleme & Geri Yükleme</label>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-secondary" id="exportConfigBtn" style="flex: 1;">📥 Ayarları İndir (JSON)</button>
+          <button type="button" class="btn-secondary" id="importConfigBtn" style="flex: 1;">📤 Ayarları Yükle</button>
+          <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="closeSettingsBtn2">Kapat</button>
+      <button type="button" class="btn-primary" id="saveSettingsBtn">Ayarları Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     Add Page Modal
+     ========================================================================== -->
+<div class="modal-overlay" id="addPageModal">
+  <div class="modal-dialog" style="max-width: 440px;">
+    <div class="modal-header">
+      <h3>Yeni Sayfa / Profil Oluştur</h3>
+      <button class="modal-close-btn" id="closeAddPageModalBtn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Sayfa / Profil Adı</label>
+        <input type="text" class="form-input" id="newPageNameInput" placeholder="Örn: 🎮 Valorant / CS2, 🎵 Müzik">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-secondary" id="cancelAddPageBtn">İptal</button>
+      <button type="button" class="btn-primary" id="confirmAddPageBtn">Oluştur</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Toast -->
+<div class="toast-msg" id="toast">Bildirim mesajı</div>
+
+<!-- Script Files -->
+<script src="/js/icons.js?v=20261027_03"></script>
+<script src="/js/qrcode.min.js?v=20261027_03"></script>
+<script src="/js/app.js?v=20261027_03"></script>
+</body>
+</html>

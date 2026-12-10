@@ -1,0 +1,459 @@
+{
+  "activePageId": "page_hardware",
+  "settings": {
+    "columns": 5,
+    "rows": 3,
+    "theme": "dark",
+    "hapticFeedback": true,
+    "soundFeedback": true,
+    "wakeLock": true
+  },
+  "pages": [
+    {
+      "id": "page_hardware",
+      "name": "📊 Donanım & Sistem",
+      "columns": 5,
+      "buttons": [
+        {
+          "id": "btn_gpu_temp",
+          "title": "GPU Sıcaklığı",
+          "sub": "Ekran Kartı",
+          "icon": "thermometer",
+          "color": "#e11d48",
+          "textColor": "#ffffff",
+          "actionType": "system_monitor",
+          "monitorType": "gpu_temp"
+        },
+        {
+          "id": "btn_cpu_temp",
+          "title": "CPU Sıcaklığı",
+          "sub": "İşlemci",
+          "icon": "flame",
+          "color": "#ea580c",
+          "textColor": "#ffffff",
+          "actionType": "system_monitor",
+          "monitorType": "cpu_temp"
+        },
+        {
+          "id": "btn_cpu_load",
+          "title": "CPU Yükü",
+          "sub": "İşlemci",
+          "icon": "cpu",
+          "color": "#0284c7",
+          "textColor": "#ffffff",
+          "actionType": "system_monitor",
+          "monitorType": "cpu"
+        },
+        {
+          "id": "btn_ram_load",
+          "title": "RAM Bellek",
+          "sub": "Bellek Kullanımı",
+          "icon": "activity",
+          "color": "#7c3aed",
+          "textColor": "#ffffff",
+          "actionType": "system_monitor",
+          "monitorType": "ram"
+        },
+        {
+          "id": "btn_desktop",
+          "title": "Masaüstü",
+          "sub": "Win+D",
+          "icon": "monitor",
+          "color": "#2563eb",
+          "textColor": "#ffffff",
+          "actionType": "system",
+          "systemAction": "desktop",
+          "sound": "click"
+        },
+        {
+          "id": "btn_screenshot",
+          "title": "Ekran Alıntısı",
+          "sub": "Win+Shift+S",
+          "icon": "scissors",
+          "color": "#d97706",
+          "textColor": "#ffffff",
+          "actionType": "system",
+          "systemAction": "screenshot",
+          "sound": "click"
+        },
+        {
+          "id": "btn_taskmgr",
+          "title": "Görev Yön.",
+          "sub": "Task Manager",
+          "icon": "activity",
+          "color": "#059669",
+          "textColor": "#ffffff",
+          "actionType": "system",
+          "systemAction": "taskmgr",
+          "sound": "click"
+        },
+        {
+          "id": "btn_lock",
+          "title": "PC Kilitle",
+          "sub": "Windows Lock",
+          "icon": "lock",
+          "color": "#dc2626",
+          "textColor": "#ffffff",
+          "actionType": "system",
+          "systemAction": "lock",
+          "sound": "click"
+        },
+        {
+          "id": "btn_audio_switch",
+          "title": "Ses Çıkışı",
+          "sub": "Kulaklık ⇄ Hoparlör",
+          "icon": "audio-switch",
+          "color": "#0284c7",
+          "textColor": "#ffffff",
+          "actionType": "audio_switch",
+          "audioMode": "next",
+          "sound": "click"
+        },
+        {
+          "id": "btn_mute",
+          "title": "Sesi Kapat",
+          "sub": "Master Mute",
+          "icon": "volume-x",
+          "color": "#ec4899",
+          "textColor": "#ffffff",
+          "actionType": "media",
+          "mediaAction": "volume_mute",
+          "sound": "click"
+        },
+        {
+          "id": "btn_powershell",
+          "title": "PowerShell",
+          "sub": "Terminal",
+          "icon": "terminal",
+          "color": "#06b6d4",
+          "textColor": "#ffffff",
+          "actionType": "open_app",
+          "appTarget": "powershell.exe",
+          "sound": "click"
+        },
+        {
+          "id": "btn_calc",
+          "title": "Hesap Makinesi",
+          "sub": "Uygulama",
+          "icon": "calculator",
+          "color": "#334155",
+          "textColor": "#ffffff",
+          "actionType": "open_app",
+          "appTarget": "calc.exe",
+          "sound": "click"
+        },
+        {
+          "id": "btn_shutdown",
+          "title": "PC Kapat",
+          "sub": "Shutdown",
+          "icon": "power",
+          "color": "#dc2626",
+          "textColor": "#ffffff",
+          "actionType": "system",
+          "systemAction": "shutdown",
+          "sound": "click"
+        },
+        {
+          "id": "btn_restart",
+          "title": "Yeniden Başlat",
+          "sub": "Restart",
+          "icon": "refresh",
+          "color": "#059669",
+          "textColor": "#ffffff",
+          "actionType": "system",
+          "systemAction": "restart",
+          "sound": "click"
+        },
+        {
+          "id": "btn_goto_media",
+          "title": "Medya & Ses",
+          "sub": "2. Sayfaya Git",
+          "icon": "arrow-right",
+          "color": "#1e293b",
+          "textColor": "#ffffff",
+          "actionType": "goto_page",
+          "targetPageId": "page_media",
+          "sound": "click"
+        }
+      ]
+    },
+    {
+      "id": "page_media",
+      "name": "📺 Medya & Ses Kontrolü",
+      "columns": 4,
+      "buttons": [
+        {
+          "id": "btn_yt_open",
+          "title": "YouTube Aç",
+          "sub": "youtube.com",
+          "icon": "youtube",
+          "color": "#dc2626",
+          "textColor": "#ffffff",
+          "actionType": "open_url",
+          "urlTarget": "https://www.youtube.com",
+          "sound": "click"
+        },
+        {
+          "id": "btn_yt_play",
+          "title": "Oynat / Durdur",
+          "sub": "Genel Medya",
+          "icon": "play",
+          "color": "#059669",
+          "textColor": "#ffffff",
+          "actionType": "media",
+          "mediaAction": "play_pause",
+          "sound": "click"
+        },
+        {
+          "id": "btn_yt_prev",
+          "title": "Önceki Parça",
+          "sub": "Medya Geri",
+          "icon": "skip-back",
+          "color": "#334155",
+          "textColor": "#ffffff",
+          "actionType": "media",
+          "mediaAction": "prev",
+          "sound": "click"
+        },
+        {
+          "id": "btn_yt_next",
+          "title": "Sonraki Parça",
+          "sub": "Medya İleri",
+          "icon": "skip-forward",
+          "color": "#2563eb",
+          "textColor": "#ffffff",
+          "actionType": "media",
+          "mediaAction": "next",
+          "sound": "click"
+        },
+        {
+          "id": "btn_vol_up",
+          "title": "PC Ses +",
+          "sub": "Sesi Aç (+4%)",
+          "icon": "volume",
+          "color": "#0284c7",
+          "textColor": "#ffffff",
+          "actionType": "media",
+          "mediaAction": "volume_up",
+          "sound": "click"
+        },
+        {
+          "id": "btn_vol_down",
+          "title": "PC Ses -",
+          "sub": "Sesi Kıs (-4%)",
+          "icon": "volume-1",
+          "color": "#06b6d4",
+          "textColor": "#ffffff",
+          "actionType": "media",
+          "mediaAction": "volume_down",
+          "sound": "click"
+        },
+        {
+          "id": "btn_yt_mute",
+          "title": "PC Ses Kapat",
+          "sub": "Mute (Sesi Kes)",
+          "icon": "volume-x",
+          "color": "#8b5cf6",
+          "textColor": "#ffffff",
+          "actionType": "media",
+          "mediaAction": "volume_mute",
+          "sound": "click"
+        },
+        {
+          "id": "btn_select_all",
+          "title": "Tümünü Seç",
+          "sub": "Ctrl+A",
+          "icon": "layers",
+          "color": "#d97706",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "ctrl+a",
+          "sound": "click"
+        },
+        {
+          "id": "btn_copy",
+          "title": "Kopyala",
+          "sub": "Ctrl+C",
+          "icon": "copy",
+          "color": "#ec4899",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "ctrl+c",
+          "sound": "click"
+        },
+        {
+          "id": "btn_paste",
+          "title": "Yapıştır",
+          "sub": "Ctrl+V",
+          "icon": "clipboard",
+          "color": "#8b5cf6",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "ctrl+v",
+          "sound": "click"
+        },
+        {
+          "id": "btn_goto_hardware",
+          "title": "Donanım",
+          "sub": "1. Sayfaya Git",
+          "icon": "arrow-left",
+          "color": "#0f172a",
+          "textColor": "#ffffff",
+          "actionType": "goto_page",
+          "targetPageId": "page_hardware",
+          "sound": "click"
+        },
+        {
+          "id": "btn_goto_macros",
+          "title": "Makrolar",
+          "sub": "3. Sayfaya Git",
+          "icon": "arrow-right",
+          "color": "#0f172a",
+          "textColor": "#ffffff",
+          "actionType": "goto_page",
+          "targetPageId": "page_macros",
+          "sound": "click"
+        }
+      ]
+    },
+    {
+      "id": "page_macros",
+      "name": "⚡ Makrolar & F13-F24",
+      "columns": 4,
+      "buttons": [
+        {
+          "id": "btn_f13",
+          "title": "Makro F13",
+          "sub": "Özel Tuş",
+          "icon": "sparkles",
+          "color": "#06b6d4",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f13",
+          "sound": "click"
+        },
+        {
+          "id": "btn_f14",
+          "title": "Makro F14",
+          "sub": "Özel Tuş",
+          "icon": "sparkles",
+          "color": "#a855f7",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f14",
+          "sound": "click"
+        },
+        {
+          "id": "btn_f15",
+          "title": "Makro F15",
+          "sub": "Özel Tuş",
+          "icon": "sparkles",
+          "color": "#3b82f6",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f15",
+          "sound": "click"
+        },
+        {
+          "id": "btn_f16",
+          "title": "Makro F16",
+          "sub": "Özel Tuş",
+          "icon": "sparkles",
+          "color": "#06b6d4",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f16",
+          "sound": "click"
+        },
+        {
+          "id": "btn_f17",
+          "title": "Makro F17",
+          "sub": "Özel Tuş",
+          "icon": "zap",
+          "color": "#10b981",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f17",
+          "sound": "click"
+        },
+        {
+          "id": "btn_f18",
+          "title": "Makro F18",
+          "sub": "Özel Tuş",
+          "icon": "zap",
+          "color": "#eab308",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f18",
+          "sound": "click"
+        },
+        {
+          "id": "btn_f19",
+          "title": "Makro F19",
+          "sub": "Özel Tuş",
+          "icon": "flame",
+          "color": "#f97316",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f19",
+          "sound": "click"
+        },
+        {
+          "id": "btn_f20",
+          "title": "Makro F20",
+          "sub": "Özel Tuş",
+          "icon": "flame",
+          "color": "#ef4444",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "f20",
+          "sound": "click"
+        },
+        {
+          "id": "btn_undo",
+          "title": "Geri Al",
+          "sub": "Ctrl+Z",
+          "icon": "refresh",
+          "color": "#334155",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "ctrl+z",
+          "sound": "click"
+        },
+        {
+          "id": "btn_close_win",
+          "title": "Pencere Kapat",
+          "sub": "Alt+F4",
+          "icon": "x",
+          "color": "#7f1d1d",
+          "textColor": "#ffffff",
+          "actionType": "hotkey",
+          "hotkey": "alt+f4",
+          "sound": "click"
+        },
+        {
+          "id": "btn_sleep",
+          "title": "Uyku Modu",
+          "sub": "Sleep",
+          "icon": "moon",
+          "color": "#1e3a8a",
+          "textColor": "#ffffff",
+          "actionType": "system",
+          "systemAction": "sleep",
+          "sound": "click"
+        },
+        {
+          "id": "btn_goto_home",
+          "title": "Donanım",
+          "sub": "1. Sayfaya Git",
+          "icon": "arrow-left",
+          "color": "#0f172a",
+          "textColor": "#ffffff",
+          "actionType": "goto_page",
+          "targetPageId": "page_hardware",
+          "sound": "click"
+        }
+      ]
+    }
+  ]
+}

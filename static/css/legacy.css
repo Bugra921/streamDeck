@@ -1,0 +1,611 @@
+/* ==========================================================================
+   Web Stream Deck - E-Tab 4 & Legacy Android 4.2 WebKit Optimized Theme
+   Pure ES5 CSS: Zero CSS Variables, Zero CSS Grid, 100% Hardware Accelerated
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0a0d14;
+  background-image: -webkit-radial-gradient(15% 15%, circle, rgba(157, 78, 221, 0.15) 0%, #0a0d14 55%);
+  background-image: radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.15) 0%, #0a0d14 55%);
+  color: #f8fafc;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Main Container */
+#app-container {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Header Bar
+   ========================================================================== */
+header.streamdeck-header {
+  height: 52px;
+  width: 100%;
+  background: #0d111a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0 12px;
+  position: relative;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.header-inner {
+  width: 100%;
+  height: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+/* Brand */
+.header-brand {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  background: #00d2ff;
+  background: -webkit-linear-gradient(top left, #00d2ff, #9d4edd);
+  background: linear-gradient(135deg, #00d2ff, #9d4edd);
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+  -webkit-box-shadow: 0 0 12px rgba(0, 210, 255, 0.4);
+  margin-right: 8px;
+}
+
+.brand-icon svg {
+  width: 18px;
+  height: 18px;
+  color: #ffffff;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  margin-right: 8px;
+}
+
+/* Status Pill */
+.status-pill {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 14px;
+  -webkit-border-radius: 14px;
+  cursor: pointer;
+}
+
+.status-pill.disconnected {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  background-color: currentColor;
+  margin-right: 5px;
+  display: inline-block;
+}
+
+/* Page Tabs */
+.page-tabs-container {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  max-width: 40%;
+  padding: 2px;
+}
+
+.page-tab-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  cursor: pointer;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+.page-tab-btn.active {
+  background: rgba(0, 210, 255, 0.25);
+  border-color: #00d2ff;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+  -webkit-box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+}
+
+/* Header Controls Right */
+.header-controls {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+}
+
+/* Metric Badges */
+.metric-badge {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  background: #121826;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-right: 6px;
+}
+
+.metric-badge span {
+  margin: 0 3px;
+}
+
+.metric-bar {
+  width: 32px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  overflow: hidden;
+  margin: 0 4px;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+}
+
+.metric-bar-fill.cpu {
+  background: #00d2ff;
+}
+
+.metric-bar-fill.ram {
+  background: #9d4edd;
+}
+
+/* Control Buttons */
+.ctrl-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  cursor: pointer;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.ctrl-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ctrl-btn.active {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+/* ==========================================================================
+   Deck Viewport & Buttons Grid (Classic Non-Grid Layout)
+   ========================================================================== */
+main.deck-viewport {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.deck-grid {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Individual Stream Deck Button */
+.deck-key {
+  position: relative;
+  float: left;
+  background-color: #1e293b;
+  background-image: -webkit-linear-gradient(top left, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%);
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0.4) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  -webkit-border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  -webkit-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 8px 6px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-box-pack: justify;
+  -webkit-box-align: center;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-align-items: center;
+  align-items: center;
+  text-align: center;
+  -webkit-transition: -webkit-transform 0.05s ease-out;
+  transition: transform 0.05s ease-out;
+}
+
+/* Button Active / Pressed tactile state */
+.deck-key:active,
+.deck-key.is-pressed {
+  -webkit-transform: scale(0.95);
+  transform: scale(0.95);
+  border-color: rgba(0, 210, 255, 0.8) !important;
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 210, 255, 0.5) !important;
+  -webkit-box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.8), 0 0 16px rgba(0, 210, 255, 0.5) !important;
+}
+
+/* Key Ambient Top Highlight */
+.deck-key::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Key Content */
+.key-sub-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 14px;
+  height: 14px;
+}
+
+.key-icon-wrapper {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1;
+  flex: 1;
+  width: 100%;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.key-icon-wrapper svg {
+  width: 38px;
+  height: 38px;
+  color: #ffffff;
+}
+
+.btn-emoji {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.key-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  width: 95%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 16px;
+  height: 16px;
+}
+
+/* Hardware Monitor Button Gauge inside Button */
+.key-gauge-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #00d2ff;
+  margin-bottom: 4px;
+}
+
+.key-gauge-progress {
+  width: 70%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  overflow: hidden;
+}
+
+.key-gauge-fill {
+  height: 100%;
+  width: 0%;
+  background: #00d2ff;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+}
+
+/* Edit Mode badge */
+.deck-key .key-edit-badge {
+  display: none;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(245, 158, 11, 0.85);
+  color: #fff;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.edit-mode .deck-key .key-edit-badge {
+  display: block;
+}
+
+/* Add Button in Edit Mode */
+.deck-key-add {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.25) !important;
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   Modals & Overlays (Edit / Settings)
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 999;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
+.modal-overlay.open {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+.modal-dialog {
+  background: #121722;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  width: 90%;
+  max-width: 520px;
+  max-height: 85%;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  -webkit-box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  padding: 16px;
+}
+
+.modal-header {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.modal-header h3 {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 5px;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  height: 36px;
+  background: #1a2232;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  color: #ffffff;
+  padding: 0 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 12px;
+  margin-top: 14px;
+  text-align: right;
+}
+
+.btn-primary {
+  background: #00d2ff;
+  color: #000000;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+/* Floating Toast */
+.toast-msg {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  background: #1e293b;
+  border: 1px solid #00d2ff;
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  -webkit-box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  display: none;
+}
+
+.toast-msg.show {
+  display: block;
+}

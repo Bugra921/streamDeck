@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller / Build artifacts
+build/
+dist/
+dist_old/
+*.manifest
+*.log
+
+# Distribution archives & personal backups
+*.zip
+*.7z
+*.rar
+streamdeck_yedek_*.json
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

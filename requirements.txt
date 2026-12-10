@@ -1,0 +1,20 @@
+# Web & WebSocket Sunucusu
+tornado>=6.3.0
+
+# Sistem & Donanım İzleme
+psutil>=5.9.0
+pythonnet>=3.0.0; sys_platform == "win32"
+
+# Klavye, Pano & Otomasyon
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+keyboard>=0.13.5
+
+# Masaüstü Kontrol Merkezi (PyQt5) & Sistem Tepsisi
+PyQt5>=5.15.9
+pystray>=0.19.5
+Pillow>=10.0.0
+qrcode>=7.4.2
+
+# İsteğe Bağlı: Tek tıkla .exe derlemek için
+# pyinstaller>=6.0.0
